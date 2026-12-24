@@ -1,0 +1,14 @@
+{
+  "name": "happy-new-year-my-love",
+  "version": "1.0.0",
+  "description": "A romantic Happy New Year website celebrating 10 days of love across the miles.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year, My Love — 10 Days &amp; Forever</title>
+  <meta
+    name="description"
+    content="A heartfelt Happy New Year 2027 celebration for my love — celebrating our first 10 days together across the miles."
+  />
+  <meta property="og:title" content="Happy New Year, My Love" />
+  <meta
+    property="og:description"
+    content="10 days ago, you accepted my love, and turned this New Year into the beginning of our beautiful love story."
+  />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#19090f" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23d94664'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E"
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body data-mood="starry-rose" class="envelope-locked">
+  <!-- Ambient full-screen canvas for fireworks, heart bursts, floating petals & sparkles -->
+  <canvas id="effects-canvas" aria-hidden="true"></canvas>
+
+  <!-- Opening Wax-Seal Envelope Curtain -->
+  <div id="envelope-overlay" class="envelope-overlay" role="dialog" aria-modal="true" aria-labelledby="envelope-title">
+    <div class="envelope-stage">
+      <p class="envelope-kicker">A New Year Surprise</p>
+      <h2 id="envelope-title" class="envelope-heading">For My Love</h2>
+      <p class="envelope-subtext">10 days of us &middot; Our very first New Year together</p>
+
+      <button id="open-envelope-btn" class="envelope-wrapper" type="button" aria-label="Tap the wax seal to open your Happy New Year letter">
+        <div class="envelope-shadow"></div>
+        <div class="envelope-card-back"></div>
+        <div class="envelope-letter-peek">
+          <span class="peek-line peek-script">Happy New Year</span>
+          <span class="peek-line peek-small">My Heart Is With You</span>
+        </div>
+        <div class="envelope-flap"></div>
+        <div class="envelope-body-front"></div>
+        <span class="wax-seal" aria-hidden="true">
+          <svg viewBox="0 0 24 24" class="seal-heart" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </span>
+      </button>
+
+      <p class="envelope-hint">Tap the wax seal to open</p>
+      <div class="envelope-audio-row">
+        <label class="soft-checkbox">
+          <input type="checkbox" id="start-music-checkbox" checked />
+          <span>Play gentle music-box melody</span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delicate Top Navigation -->
+  <header class="site-header" id="site-header">
+    <a href="#hero" class="brand-mark" id="brand-home">
+      <span class="brand-script">My Love</span>
+      <span class="brand-sep">&middot;</span>
+      <span class="brand-year">2027</span>
+    </a>
+    <nav class="site-nav" aria-label="Page sections">
+      <a href="#letter">The Letter</a>
+      <a href="#moments">Moments</a>
+      <a href="#promises">Promises</a>
+      <a href="#bridge">Across the Miles</a>
+    </nav>
+    <button id="celebrate-nav-btn" class="header-action" type="button">
+      Celebrate
+    </button>
+  </header>
+
+  <main>
+    <!-- 1. HERO SECTION -->
+    <section id="hero" class="hero-section">
+      <div class="hero-bg-layer" aria-hidden="true"></div>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy reveal-item">
+          <p class="eyebrow">Ten Days Together &middot; First New Year</p>
+          <h1 class="hero-title">
+            Happy New Year,<br />
+            <span class="script-accent">My Love</span>
+          </h1>
+          <p class="hero-lead">
+            Ten days ago, you accepted my love &mdash; and turned the quiet turn of the year
+            into the beginning of our most beautiful story.
+          </p>
+
+          <!-- Live New Year Countdown -->
+          <div class="countdown-panel" aria-label="Countdown to New Year 2027">
+            <div class="countdown-header">
+              <span id="countdown-label">Counting down to Midnight 2027 (IST)</span>
+            </div>
+            <div class="countdown-units" id="countdown-units">
+              <div class="time-cell">
+                <span class="time-num" id="cd-days">00</span>
+                <span class="time-label">Days</span>
+              </div>
+              <span class="time-colon" aria-hidden="true">:</span>
+              <div class="time-cell">
+                <span class="time-num" id="cd-hours">00</span>
+                <span class="time-label">Hours</span>
+              </div>
+              <span class="time-colon" aria-hidden="true">:</span>
+              <div class="time-cell">
+                <span class="time-num" id="cd-minutes">00</span>
+                <span class="time-label">Mins</span>
+              </div>
+              <span class="time-colon" aria-hidden="true">:</span>
+              <div class="time-cell">
+                <span class="time-num" id="cd-seconds">00</span>
+                <span class="time-label">Secs</span>
+              </div>
+            </div>
+            <p class="together-ticker" id="together-ticker">
+              Loving you since Dec 15, 2026 &mdash; <strong id="days-together">10 days</strong> &amp; counting
+            </p>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#letter" class="btn btn-primary" id="read-letter-btn">Read My Letter</a>
+            <button type="button" class="btn btn-secondary" id="preview-midnight-btn">
+              Midnight Celebration
+            </button>
+          </div>
+        </div>
+
+        <!-- Editorial Framed Portrait Duet -->
+        <div class="hero-portraits reveal-item" aria-label="Featured photographs">
+          <figure class="hero-polaroid hero-polaroid-back">
+            <div class="polaroid-frame">
+              <img
+                src="images/photo-4.jpg"
+                alt="Warm candid smile with ice cream in front of a world map"
+                loading="eager"
+              />
+            </div>
+            <figcaption>Miles apart, one heart</figcaption>
+          </figure>
+          <figure class="hero-polaroid hero-polaroid-front">
+            <div class="polaroid-frame">
+              <img
+                src="images/photo-1.jpg"
+                alt="Portrait in deep burgundy top with ribbon bow hair clips"
+                loading="eager"
+              />
+            </div>
+            <figcaption>My favorite part of 2026</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <a href="#letter" class="scroll-cue" aria-label="Scroll down to love letter">
+        <span class="scroll-cue-text">Scroll to read</span>
+        <span class="scroll-cue-line"></span>
+      </a>
+    </section>
+
+    <!-- 2. THE HEARTFELT LOVE LETTER SECTION (Exact Text Preserved Verbatim) -->
+    <section id="letter" class="letter-section">
+      <div class="letter-bg-layer" aria-hidden="true"></div>
+      <div class="letter-vignette" aria-hidden="true"></div>
+
+      <div class="container letter-container">
+        <div class="section-intro reveal-item">
+          <p class="eyebrow">Written Straight From My Heart</p>
+          <h2 class="section-title">A Letter For You</h2>
+          <div class="reading-mode-switch" role="tablist" aria-label="Letter reading mode">
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              id="mode-full-btn"
+              class="mode-tab active"
+            >
+              Full Letter
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              id="mode-chapters-btn"
+              class="mode-tab"
+            >
+              Read Chapter by Chapter
+            </button>
+          </div>
+        </div>
+
+        <!-- View A: Full Heirloom Parchment Letter -->
+        <article id="letter-full-view" class="parchment-letter reveal-item">
+          <div class="letter-flourish-top" aria-hidden="true">&#10086;</div>
+          <div class="letter-meta-row">
+            <span class="letter-date">New Year&rsquo;s Eve &middot; 2026 &rarr; 2027</span>
+            <span class="letter-tag">Day 10 of Forever</span>
+          </div>
+
+          <p class="letter-salutation">My Dearest Love,</p>
+
+          <div class="letter-prose">
+            <p class="letter-paragraph">
+              10 days ago, you accepted my love, and from that moment, my life became a little more beautiful. ❤️ I don't know how to explain the happiness I feel, but one thing I know is that you have become a very special part of my life. Maybe we are miles apart, but my heart feels closer to you every single day. 🫂💗
+            </p>
+
+            <div class="letter-divider" aria-hidden="true">
+              <span class="divider-line"></span>
+              <span class="divider-heart">&hearts;</span>
+              <span class="divider-line"></span>
+            </div>
+
+            <p class="letter-paragraph letter-telugu">
+              Ee 10 days lo ne nuvvu naaku entha special oo ardham ayyindhi. Ninnu choodalekapovachu, nee pakkana kurcholekapovachu, nee cheyyi pattukoni nadavalekapovachu… kaani prathi roju nee gurinche alochisthunna. Distance mana madhya undochu, kaani mana madhya unna love ni e distance kuda thagginchaledu. ❤️🥺
+            </p>
+
+            <div class="letter-divider" aria-hidden="true">
+              <span class="divider-line"></span>
+              <span class="divider-heart">&hearts;</span>
+              <span class="divider-line"></span>
+            </div>
+
+            <p class="letter-paragraph">
+              This New Year is going to be very special for me because, for the first time, I have someone whom I can call MY LOVE. ❤️ I may not be able to celebrate beside you, hug you at midnight, or wish you while looking into your eyes, but trust me, my heart will be celebrating with you. 🥰
+            </p>
+
+            <div class="letter-divider" aria-hidden="true">
+              <span class="divider-line"></span>
+              <span class="divider-heart">&hearts;</span>
+              <span class="divider-line"></span>
+            </div>
+
+            <p class="letter-paragraph letter-telugu">
+              Naa life lo nuvvu vachina tharvatha New Year ante just oka new beginning kaadhu… it's the beginning of a beautiful love story. Ee kottha samvatsaram lo manam inka ekkuva memories create cheskovali, misunderstandings lekunda okarinokaram ardham cheskovali, enni problems vachina kalisi face cheyyali.
+            </p>
+          </div>
+
+          <div class="letter-signoff">
+            <p class="signoff-lead">Always yours, across every mile,</p>
+            <p class="signoff-script">With all my love</p>
+          </div>
+
+          <div class="letter-actions-bar">
+            <button type="button" id="heart-letter-btn" class="letter-action-btn primary-ink">
+              <svg viewBox="0 0 24 24" class="icon-sm" fill="currentColor" aria-hidden="true">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+              <span>Send Heart</span>
+              <span class="heart-badge" id="letter-heart-count">0</span>
+            </button>
+            <button type="button" id="copy-letter-btn" class="letter-action-btn">
+              <svg viewBox="0 0 24 24" class="icon-sm" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span id="copy-letter-label">Copy Letter</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- View B: Interactive Chapter-by-Chapter Reader Paired With Photos -->
+        <div id="letter-chapters-view" class="chapters-shell" hidden>
+          <div class="chapter-card">
+            <div class="chapter-media">
+              <img id="chapter-img" src="images/photo-1.jpg" alt="Memory photograph" />
+            </div>
+            <div class="chapter-body">
+              <p class="chapter-num" id="chapter-num">Chapter 1 of 4</p>
+              <h3 class="chapter-heading" id="chapter-heading">The Day My Life Got Brighter</h3>
+              <p class="chapter-text" id="chapter-text"></p>
+              <div class="chapter-controls">
+                <button type="button" id="chapter-prev-btn" class="chapter-btn">Previous</button>
+                <div class="chapter-dots" id="chapter-dots" aria-label="Choose chapter"></div>
+                <button type="button" id="chapter-next-btn" class="chapter-btn chapter-btn-primary">Next</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MOMENTS GALLERY (All 5 Photos) -->
+    <section id="moments" class="moments-section">
+      <div class="container">
+        <div class="section-intro reveal-item">
+          <p class="eyebrow">Every Frame Means So Much</p>
+          <h2 class="section-title">Moments I Adore</h2>
+          <p class="section-desc">
+            Five little glimpses of your warmth, your smile, and the light you brought into my days.
+            Tap any photo to open it closely.
+          </p>
+          <div class="gallery-toolbar">
+            <button type="button" id="slideshow-toggle-btn" class="subtle-pill-btn">
+              <svg viewBox="0 0 24 24" class="icon-xs" fill="currentColor" aria-hidden="true">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+              <span id="slideshow-label">Play Slideshow</span>
+            </button>
+            <span class="fav-summary" id="fav-summary">0 favorites saved</span>
+          </div>
+        </div>
+
+        <div class="editorial-gallery" id="editorial-gallery">
+          <!-- Cards populated cleanly by app.js from the 5 verified photos -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. OUR NEW YEAR PROMISES (Interactive Wax-Seal Cards) -->
+    <section id="promises" class="promises-section">
+      <div class="container">
+        <div class="section-intro reveal-item">
+          <p class="eyebrow">Into 2027 Together</p>
+          <h2 class="section-title">Our Four Promises</h2>
+          <p class="section-desc">
+            Tap each wax seal to unseal a promise for the year ahead.
+          </p>
+          <div class="promise-progress" aria-live="polite">
+            <div class="progress-track">
+              <div class="progress-fill" id="promise-progress-fill"></div>
+            </div>
+            <span class="progress-label" id="promise-progress-label">0 of 4 promises unsealed</span>
+          </div>
+        </div>
+
+        <div class="promises-grid" id="promises-grid">
+          <button type="button" class="promise-card" data-promise-index="0">
+            <div class="promise-card-inner">
+              <div class="promise-front">
+                <span class="mini-seal">&hearts;</span>
+                <span class="promise-front-label">Promise I</span>
+                <span class="promise-tap-hint">Tap to unseal</span>
+              </div>
+              <div class="promise-back">
+                <span class="promise-back-num">I &middot; Memories</span>
+                <h3>More Memories</h3>
+                <p>Ee kottha samvatsaram lo manam inka ekkuva memories create cheskovali &mdash; laughs, late talks, and days we never forget.</p>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" class="promise-card" data-promise-index="1">
+            <div class="promise-card-inner">
+              <div class="promise-front">
+                <span class="mini-seal">&hearts;</span>
+                <span class="promise-front-label">Promise II</span>
+                <span class="promise-tap-hint">Tap to unseal</span>
+              </div>
+              <div class="promise-back">
+                <span class="promise-back-num">II &middot; Understanding</span>
+                <h3>Understanding First</h3>
+                <p>Misunderstandings lekunda okarinokaram ardham cheskovali &mdash; always choosing patience, honesty, and care.</p>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" class="promise-card" data-promise-index="2">
+            <div class="promise-card-inner">
+              <div class="promise-front">
+                <span class="mini-seal">&hearts;</span>
+                <span class="promise-front-label">Promise III</span>
+                <span class="promise-tap-hint">Tap to unseal</span>
+              </div>
+              <div class="promise-back">
+                <span class="promise-back-num">III &middot; Together</span>
+                <h3>Every Storm Together</h3>
+                <p>Enni problems vachina kalisi face cheyyali &mdash; never alone, always side by side as a team.</p>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" class="promise-card" data-promise-index="3">
+            <div class="promise-card-inner">
+              <div class="promise-front">
+                <span class="mini-seal">&hearts;</span>
+                <span class="promise-front-label">Promise IV</span>
+                <span class="promise-tap-hint">Tap to unseal</span>
+              </div>
+              <div class="promise-back">
+                <span class="promise-back-num">IV &middot; Closer</span>
+                <h3>Zero Distance At Heart</h3>
+                <p>Miles apart today, yet every single day brings our hearts closer until I can finally hold your hand.</p>
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ACROSS THE MILES — VIRTUAL HUG BRIDGE & REPLY WISH -->
+    <section id="bridge" class="bridge-section">
+      <div class="starry-bg-layer" aria-hidden="true"></div>
+      <div class="starry-vignette" aria-hidden="true"></div>
+
+      <div class="container bridge-layout">
+        <!-- Virtual Midnight Hug Arc -->
+        <div class="bridge-card reveal-item">
+          <p class="eyebrow">Distance Can&rsquo;t Dim Us</p>
+          <h2 class="section-title">Send a Midnight Hug</h2>
+          <p class="bridge-desc">
+            Until I can celebrate right beside you and hold you at midnight, send a spark across the miles.
+          </p>
+
+          <div class="arc-stage" id="arc-stage" aria-hidden="true">
+            <svg viewBox="0 0 600 180" class="distance-svg" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <linearGradient id="arcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#f2c89b" stop-opacity="0.3" />
+                  <stop offset="50%" stop-color="#f0a3b0" stop-opacity="0.95" />
+                  <stop offset="100%" stop-color="#f2c89b" stop-opacity="0.3" />
+                </linearGradient>
+                <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="5" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <path
+                id="hug-path"
+                d="M 90 132 Q 300 12 510 132"
+                fill="none"
+                stroke="url(#arcGrad)"
+                stroke-width="2"
+                stroke-dasharray="6 8"
+                stroke-linecap="round"
+              />
+              <circle id="hug-spark" cx="90" cy="132" r="8" fill="#fdf6f0" filter="url(#softGlow)" opacity="0" />
+
+              <!-- Left heart node -->
+              <g class="heart-node" id="node-me" transform="translate(90, 132)">
+                <circle r="22" fill="rgba(226, 74, 104, 0.22)" />
+                <circle r="11" fill="#e24a68" />
+                <text y="38" text-anchor="middle" fill="#f5e3db" font-size="13" font-family="Plus Jakarta Sans, sans-serif">My Heart</text>
+              </g>
+
+              <!-- Right heart node -->
+              <g class="heart-node" id="node-you" transform="translate(510, 132)">
+                <circle r="22" fill="rgba(242, 200, 155, 0.22)" />
+                <circle r="11" fill="#f2c89b" />
+                <text y="38" text-anchor="middle" fill="#f5e3db" font-size="13" font-family="Plus Jakarta Sans, sans-serif">Your Heart</text>
+              </g>
+            </svg>
+          </div>
+
+          <p class="hug-message" id="hug-message">Ready to bridge the miles with a hug?</p>
+
+          <div class="hug-controls">
+            <button type="button" id="send-hug-btn" class="btn btn-primary">
+              Send a Midnight Hug 🫂
+            </button>
+            <span class="hug-counter" id="hug-counter">0 hugs sent</span>
+          </div>
+        </div>
+
+        <!-- Write a New Year Wish Back / Keepsake Note -->
+        <div class="wish-card reveal-item">
+          <p class="eyebrow">Leave Your Mark</p>
+          <h2 class="section-title">Write a Wish Back</h2>
+          <p class="wish-desc">
+            Write a tiny note or New Year wish for us. Save it as a keepsake card or copy it to send right back.
+          </p>
+
+          <form id="wish-form" class="wish-form" novalidate>
+            <label for="wish-input" class="sr-only">Your New Year wish or reply</label>
+            <textarea
+              id="wish-input"
+              rows="4"
+              maxlength="420"
+              placeholder="Write something from your heart for our New Year…"
+            ></textarea>
+
+            <div class="mood-emoji-row" role="group" aria-label="Pick a heart mood">
+              <button type="button" class="emoji-chip active" data-emoji="❤️" aria-pressed="true">❤️</button>
+              <button type="button" class="emoji-chip" data-emoji="🥰" aria-pressed="false">🥰</button>
+              <button type="button" class="emoji-chip" data-emoji="🫂" aria-pressed="false">🫂</button>
+              <button type="button" class="emoji-chip" data-emoji="🥺" aria-pressed="false">🥺</button>
+              <button type="button" class="emoji-chip" data-emoji="✨" aria-pressed="false">✨</button>
+              <span class="char-count" id="wish-char-count">0 / 420</span>
+            </div>
+
+            <div class="wish-btn-row">
+              <button type="submit" class="btn btn-primary" id="save-wish-btn">Save Keepsake</button>
+              <button type="button" class="btn btn-secondary" id="download-wish-btn">Save as Image</button>
+            </div>
+          </form>
+
+          <div id="saved-wish-preview" class="saved-wish-preview" hidden>
+            <div class="saved-wish-meta">
+              <span id="saved-wish-emoji">❤️</span>
+              <span id="saved-wish-time">Saved just now</span>
+              <button type="button" id="copy-wish-btn" class="text-link-btn">Copy</button>
+            </div>
+            <p id="saved-wish-text"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-script">Happy New Year 2027</p>
+      <p class="footer-caption">
+        Made with all my heart &middot; Celebrating 10 days of love and every tomorrow waiting for us.
+      </p>
+      <div class="footer-links">
+        <button type="button" id="replay-envelope-btn" class="footer-btn">Replay Envelope</button>
+        <span aria-hidden="true">&middot;</span>
+        <button type="button" id="footer-fireworks-btn" class="footer-btn">Launch Fireworks</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Discreet Floating Atmosphere & Effects Toolbar -->
+  <div class="ambient-dock" role="toolbar" aria-label="Atmosphere controls">
+    <button type="button" id="music-toggle-btn" class="dock-btn" aria-pressed="false" title="Toggle romantic music box">
+      <svg viewBox="0 0 24 24" class="dock-icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M9 18V5l12-2v13"></path>
+        <circle cx="6" cy="18" r="3"></circle>
+        <circle cx="18" cy="16" r="3"></circle>
+      </svg>
+      <span class="dock-label" id="music-label">Music</span>
+    </button>
+
+    <button type="button" id="firework-burst-btn" class="dock-btn" title="Launch heart fireworks">
+      <svg viewBox="0 0 24 24" class="dock-icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+      </svg>
+      <span class="dock-label">Sparks</span>
+    </button>
+
+    <button type="button" id="mood-toggle-btn" class="dock-btn" title="Switch romantic background mood">
+      <svg viewBox="0 0 24 24" class="dock-icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2a10 10 0 0 0 0 20c1.66 0 3-1.34 3-3 0-.77-.3-1.48-.78-2-.48-.52-.78-1.23-.78-2 0-1.66 1.34-3 3-3h1.56A4 4 0 0 0 22 8c0-3.31-4.48-6-10-6Z"></path>
+      </svg>
+      <span class="dock-label" id="mood-label">Rose</span>
+    </button>
+
+    <button type="button" id="motion-toggle-btn" class="dock-btn" aria-pressed="true" title="Toggle falling petals and fireworks">
+      <svg viewBox="0 0 24 24" class="dock-icon" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path>
+      </svg>
+      <span class="dock-label" id="motion-label">Effects</span>
+    </button>
+  </div>
+
+  <!-- Photo Lightbox Modal -->
+  <div id="lightbox-modal" class="lightbox-modal" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+    <button type="button" id="lightbox-close-btn" class="lightbox-close" aria-label="Close photo viewer">&times;</button>
+    <button type="button" id="lightbox-prev-btn" class="lightbox-nav lightbox-prev" aria-label="Previous photo">&#8249;</button>
+    <div class="lightbox-content">
+      <div class="lightbox-img-wrap">
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+      <div class="lightbox-caption-bar">
+        <div>
+          <p class="lightbox-index" id="lightbox-index">1 / 5</p>
+          <p class="lightbox-caption" id="lightbox-caption"></p>
+        </div>
+        <div class="lightbox-actions">
+          <button type="button" id="lightbox-fav-btn" class="subtle-pill-btn">
+            <span id="lightbox-fav-heart">♡</span>
+            <span id="lightbox-fav-label">Favorite</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <button type="button" id="lightbox-next-btn" class="lightbox-nav lightbox-next" aria-label="Next photo">&#8250;</button>
+  </div>
+
+  <!-- Midnight New Year Celebration Modal -->
+  <div id="celebration-modal" class="celebration-modal" role="dialog" aria-modal="true" aria-labelledby="celebration-heading" hidden>
+    <div class="celebration-card">
+      <button type="button" id="celebration-close-btn" class="celebration-close" aria-label="Close celebration">&times;</button>
+      <p class="eyebrow">Midnight &middot; 2027</p>
+      <h2 id="celebration-heading" class="celebration-title">
+        Happy New Year,<br /><span class="script-accent">My Love</span>
+      </h2>
+      <div class="celebration-photo-ring">
+        <img src="images/photo-2.jpg" alt="Sparkly celebration moment" />
+      </div>
+      <p class="celebration-message">
+        I may not be able to hold you beside me at midnight tonight,
+        but trust me &mdash; my heart is celebrating every single second with you.
+        Here&rsquo;s to our first New Year together and a lifetime of memories ahead.
+      </p>
+      <div class="celebration-actions">
+        <button type="button" id="celebration-burst-btn" class="btn btn-primary">More Fireworks ✨</button>
+        <button type="button" id="celebration-done-btn" class="btn btn-secondary">Back to Our Story</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js?v=2" defer></script>
+</body>
+</html>
